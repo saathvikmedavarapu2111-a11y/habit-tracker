@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend | Resources</title>
+    <link rel="stylesheet" href="STYLE.CSS">
+    <script src="app.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Ascend.</div>
+            <div class="nav-links">
+                <a href="INDEX.HTML" class="nav-link">Dashboard</a>
+                <a href="badges.html" class="nav-link">Badges</a>
+                <a href="focus.html" class="nav-link">Focus</a>
+                <a href="challenges.html" class="nav-link">Challenges</a>
+                <a href="progress.html" class="nav-link">Progress</a>
+                <a href="resources.html" class="nav-link active">Resources</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="page-header">
+            <h1>Habit Resources</h1>
+            <p>Knowledge to help you stay on track.</p>
+        </header>
+
+        <div class="grid">
+            <article class="card">
+                <h3>The 2-Minute Rule</h3>
+                <p style="margin: 1rem 0; color: var(--text-muted);">"When you start a new habit, it should take less than two minutes to do." Scaling down your habits makes it easier to start.</p>
+                <div class="hidden extra-content" style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                    The idea is to make your habits as easy as possible to start. Anyone can meditate for one minute, read one page, or put one item of clothing away. This strategy is powerful because once you've started doing the right thing, it is much easier to continue doing it.
+                </div>
+                <button onclick="toggleReadMore(this)" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.5rem; width: auto;">Read More</button>
+            </article>
+
+            <article class="card">
+                <h3>Habit Stacking</h3>
+                <p style="margin: 1rem 0; color: var(--text-muted);">One of the best ways to build a new habit is to identify a current habit you already have each day and then stack your new behavior on top.</p>
+                <div class="hidden extra-content" style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                    The habit stacking formula is: "After [CURRENT HABIT], I will [NEW HABIT]." For example, "After I pour my cup of coffee each morning, I will meditate for one minute." This uses existing neural pathways to trigger new ones.
+                </div>
+                <button onclick="toggleReadMore(this)" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.5rem; width: auto;">Read More</button>
+            </article>
+
+            <article class="card">
+                <h3>Environment Design</h3>
+                <p style="margin: 1rem 0; color: var(--text-muted);">Visual cues are the greatest catalyst of our behavior. Make the cues of good habits obvious in your environment.</p>
+                <div class="hidden extra-content" style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                    If you want to drink more water, fill up a few water bottles each morning and place them in common locations around the house. If you want to practice guitar, put your guitar stand in the middle of the living room. Stop fighting your environment and start designing it.
+                </div>
+                <button onclick="toggleReadMore(this)" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.5rem; width: auto;">Read More</button>
+            </article>
+
+            <article class="card">
+                <h3>The Power of Streaks</h3>
+                <p style="margin: 1rem 0; color: var(--text-muted);">Maintaining a streak creates a visual "chain" that you don't want to break. It leverages your desire for consistency.</p>
+                <div class="hidden extra-content" style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+                    As Jerry Seinfeld reportedly said, "don't break the chain." Each day you complete a habit, you add a link. Over time, the chain becomes long and impressive, and your primary motivation becomes simply not breaking it.
+                </div>
+                <button onclick="toggleReadMore(this)" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.5rem; width: auto;">Read More</button>
+            </article>
+        </div>
+
+        <section class="card" style="margin-top: 3rem;">
+            <h3>Quick Motivation</h3>
+            <div id="motivation-box" style="margin-top: 1rem; padding: 1.5rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px; font-style: italic; text-align: center;">
+                "Your habits are the compound interest of self-improvement."
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const quotes = [
+            "Your habits are the compound interest of self-improvement.",
+            "Motivation is what gets you started. Habit is what keeps you going.",
+            "You do not rise to the level of your goals. You fall to the level of your systems.",
+            "Successful people are simply those with successful habits."
+        ];
+        
+        function toggleReadMore(btn) {
+            const card = btn.closest('.card');
+            const extra = card.querySelector('.extra-content');
+            
+            if (extra.classList.contains('hidden')) {
+                extra.classList.remove('hidden');
+                extra.classList.add('reveal');
+                btn.textContent = "Read Less";
+            } else {
+                extra.classList.add('hidden');
+                extra.classList.remove('reveal');
+                btn.textContent = "Read More";
+            }
+        }
+
+        setInterval(() => {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById("motivation-box").textContent = `"${randomQuote}"`;
+        }, 5000);
+    </script>
+</body>
+</html>

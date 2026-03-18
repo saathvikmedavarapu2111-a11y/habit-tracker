@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend | Badges</title>
+    <link rel="stylesheet" href="STYLE.CSS">
+    <script src="app.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Ascend.</div>
+            <div class="nav-links">
+                <a href="INDEX.HTML" class="nav-link">Dashboard</a>
+                <a href="badges.html" class="nav-link active">Badges</a>
+                <a href="focus.html" class="nav-link">Focus</a>
+                <a href="challenges.html" class="nav-link">Challenges</a>
+                <a href="progress.html" class="nav-link">Progress</a>
+                <a href="resources.html" class="nav-link">Resources</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="page-header">
+            <h1>Badges & Achievements</h1>
+            <p>Your journey of consistency visualized.</p>
+        </header>
+
+        <div class="grid" id="badges-grid">
+            <!-- Badges will be inserted here -->
+        </div>
+    </main>
+
+    <style>
+        .badge-card {
+            text-align: center;
+            opacity: 0.5;
+            filter: grayscale(1);
+            transition: var(--transition);
+        }
+        .badge-card.earned {
+            opacity: 1;
+            filter: grayscale(0);
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .badge-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+        .badge-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const badgesGrid = document.getElementById("badges-grid");
+            const badges = HabitApp.getBadges();
+            
+            const badgeIcons = {
+                'first-step': '🌱',
+                'consistency': '🔥',
+                'habit-master': '🏆',
+                'dedicated': '👑'
+            };
+
+            badges.forEach(badge => {
+                const card = document.createElement("div");
+                card.className = `badge-card card ${badge.earned ? 'earned' : ''}`;
+                
+                card.innerHTML = `
+                    <span class="badge-icon">${badgeIcons[badge.id] || '✨'}</span>
+                    <h3>${badge.name}</h3>
+                    <p>${badge.desc}</p>
+                    ${badge.earned ? '<span style="color: var(--success); font-size: 0.8rem; font-weight: 800; margin-top: 1rem; display: block;">UNLOCKED</span>' : ''}
+                `;
+                
+                badgesGrid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

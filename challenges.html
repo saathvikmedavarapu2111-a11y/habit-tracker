@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend | Challenges</title>
+    <link rel="stylesheet" href="STYLE.CSS">
+    <script src="app.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Ascend.</div>
+            <div class="nav-links">
+                <a href="INDEX.HTML" class="nav-link">Dashboard</a>
+                <a href="badges.html" class="nav-link">Badges</a>
+                <a href="focus.html" class="nav-link">Focus</a>
+                <a href="challenges.html" class="nav-link active">Challenges</a>
+                <a href="progress.html" class="nav-link">Progress</a>
+                <a href="resources.html" class="nav-link">Resources</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="page-header">
+            <h1>Habit Challenges</h1>
+            <p>Jumpstart your progress with pre-built challenges.</p>
+        </header>
+
+        <div class="grid" id="challenges-grid">
+            <!-- Dynamic challenge cards -->
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const grid = document.getElementById("challenges-grid");
+            const challenges = HabitApp.getChallenges();
+
+            challenges.forEach((ch, index) => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3 class="card-title">${ch.name}</h3>
+                        <div class="streak-badge">🎯 ${ch.goal} Days</div>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">${ch.desc}</p>
+                    <button class="btn" onclick="joinChallenge('${ch.name}', ${ch.goal})">Join Challenge</button>
+                `;
+                grid.appendChild(card);
+            });
+
+            window.joinChallenge = (name, goal) => {
+                HabitApp.addHabit(name, goal);
+                alert(`Challenge "${name}" added to your habits!`);
+                window.location.href = "INDEX.HTML";
+            };
+        });
+    </script>
+</body>
+</html>

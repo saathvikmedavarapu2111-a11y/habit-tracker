@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend | Add Habit</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Ascend.</div>
+            <div class="nav-links">
+                <a href="INDEX.HTML" class="nav-link">Dashboard</a>
+                <a href="badges.html" class="nav-link">Badges</a>
+                <a href="focus.html" class="nav-link">Focus</a>
+                <a href="challenges.html" class="nav-link">Challenges</a>
+                <a href="progress.html" class="nav-link">Progress</a>
+                <a href="resources.html" class="nav-link">Resources</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="page-header">
+            <h1>Create New Habit</h1>
+            <p>Define a new challenge for yourself.</p>
+        </header>
+
+        <section class="card" style="max-width: 600px; margin: 0 auto;">
+            <form id="habit-form">
+                <div class="form-group">
+                    <label for="habit-name">What's the habit name?</label>
+                    <input type="text" id="habit-name" class="input-field" placeholder="e.g., Read 30 mins, Morning Gym, Drink 3L Water" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="habit-goal">Daily Goal (Days)</label>
+                    <input type="number" id="habit-goal" class="input-field" placeholder="e.g., 30" min="1" value="30">
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">How many days in a row do you want to stick to this?</p>
+                </div>
+
+                <button type="submit" class="btn">Create Habit</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("habit-form");
+            
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById("habit-name").value;
+                const goal = document.getElementById("habit-goal").value;
+                
+                if (name.trim()) {
+                    HabitApp.addHabit(name, goal);
+                    // Visual feedback: briefly show success or just redirect
+                    alert("Habit created successfully!");
+                    window.location.href = "index.html";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

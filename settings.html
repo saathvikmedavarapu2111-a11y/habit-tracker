@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend | Settings</title>
+    <link rel="stylesheet" href="STYLE.CSS">
+    <script src="app.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Ascend.</div>
+            <div class="nav-links">
+                <a href="INDEX.HTML" class="nav-link">Dashboard</a>
+                <a href="badges.html" class="nav-link">Badges</a>
+                <a href="focus.html" class="nav-link">Focus</a>
+                <a href="challenges.html" class="nav-link">Challenges</a>
+                <a href="progress.html" class="nav-link">Progress</a>
+                <a href="resources.html" class="nav-link">Resources</a>
+                <a href="settings.html" class="nav-link active">Settings</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="page-header">
+            <h1>Settings</h1>
+            <p>Personalize your experience.</p>
+        </header>
+
+        <section class="card" style="max-width: 600px; margin: 0 auto;">
+            <div class="form-group">
+                <label>Theme Color (Hue)</label>
+                <input type="range" id="hue-picker" min="0" max="360" value="245" style="width: 100%; margin: 1rem 0;">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Slide the bar to change the primary accent color of the application.</p>
+            </div>
+
+            <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+            <div class="form-group">
+                <label>Clear Application Data</label>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-outline" style="color: var(--accent); border-color: var(--accent);" onclick="resetData()">Reset Everything</button>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem;">This will permanently delete all your habits, streaks, and settings.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const huePicker = document.getElementById("hue-picker");
+            const savedHue = localStorage.getItem("ascendHue") || 245;
+            huePicker.value = savedHue;
+
+            huePicker.addEventListener("input", (e) => {
+                const hue = e.target.value;
+                localStorage.setItem("ascendHue", hue);
+                HabitApp.applyTheme();
+            });
+
+            window.resetData = () => {
+                if (confirm("Are you sure you want to reset everything? This will delete all your habits and cannot be undone.")) {
+                    localStorage.removeItem("ascendHabits");
+                    localStorage.removeItem("ascendHue");
+                    location.href = "INDEX.HTML";
+                }
+            };
+        });
+    </script>
+</body>
+</html>
